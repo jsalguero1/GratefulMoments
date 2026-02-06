@@ -8,10 +8,33 @@
 import SwiftUI
 
 struct MomentEntryView: View {
+    @State private var title = ""
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack {
+            ScrollView{
+                contentStack
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .navigationTitle("Grateful for")
+        }
+    }
+    
+    var contentStack: some View {
+        VStack(alignment: .leading){
+            TextField(text: $title){
+                Text("Title (Required)")
+            }
+            .font(.title.bold())
+            .padding(.top,48)
+            Divider()
+            
+            Text("Note")
+        }
+        .padding()
     }
 }
+
+
 
 #Preview {
     MomentEntryView()
